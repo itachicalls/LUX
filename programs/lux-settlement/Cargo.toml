@@ -1,0 +1,20 @@
+[package]
+name = "lux-settlement"
+version = "0.1.0"
+description = "LUX Settlement — on-chain P&L settlement and auto-deleverage"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "lux_settlement"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cbs = []
+default = []
+
+[dependencies]
+anchor-lang = "0.30.1"
+anchor-spl = "0.30.1"
