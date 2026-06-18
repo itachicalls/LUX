@@ -11,6 +11,7 @@ import TokenMetricsDrawer, {
   loadMetricsExpandedDefault,
 } from '@/components/trading/TokenMetricsDrawer';
 import TokenLauncher from '@/components/launch/TokenLauncher';
+import SocialIntelView from '@/components/social/SocialIntelView';
 import KingOfTheHill from '@/components/discover/KingOfTheHill';
 import LiveTicker from '@/components/discover/LiveTicker';
 import TokenGrid from '@/components/discover/TokenGrid';
@@ -239,6 +240,8 @@ export default function TradingTerminal() {
             <TokenGrid onSelectToken={handleSelectToken} />
           </div>
         </div>
+      ) : view === 'intel' ? (
+        <SocialIntelView />
       ) : (
         <ResizableTrade />
       )}

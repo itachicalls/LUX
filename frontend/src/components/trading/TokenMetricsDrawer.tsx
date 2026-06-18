@@ -5,6 +5,8 @@ import clsx from 'clsx';
 import { useTradingStore } from '@/stores/trading';
 import { useTokenStore } from '@/stores/tokens';
 import { formatPrice, formatNumber, shortenAddress } from '@/lib/format';
+import { getTwitterHandleFromToken } from '@/lib/smartFollowers';
+import SmartFollowersPanel from '@/components/social/SmartFollowersPanel';
 
 const METRICS_EXPANDED_KEY = 'lux-metrics-expanded';
 
@@ -31,6 +33,7 @@ type MetricsTab =
   | 'holdings'
   | 'top_traders'
   | 'holders'
+  | 'smart_followers'
   | 'bubblemaps'
   | 'orders'
   | 'dev'
@@ -41,6 +44,7 @@ const TABS: { key: MetricsTab; label: string; badge?: string }[] = [
   { key: 'holdings', label: 'My Holdings' },
   { key: 'top_traders', label: 'Top Traders' },
   { key: 'holders', label: 'Holders' },
+  { key: 'smart_followers', label: 'Smart followers' },
   { key: 'bubblemaps', label: 'Bubblemaps' },
   { key: 'orders', label: 'Orders' },
   { key: 'dev', label: 'Dev' },
@@ -177,6 +181,7 @@ export default function TokenMetricsDrawer({
   }, [expanded]);
 
   const headerSymbol = token?.symbol ?? selectedSymbol;
+  const twitterHandle = token ? getTwitterHandleFromToken(token) : null;
 
   return (
     <div className="h-full min-h-0 border-b border-lux-border bg-[#0a0a0c] flex flex-col overflow-hidden">
@@ -443,6 +448,17 @@ export default function TokenMetricsDrawer({
             {tab === 'holders' && (
               <div className="p-3 text-[10px] text-lux-dim">
                 <span className="text-white font-bold">{holdersCount}</span> unique holders (estimate). Full holder table requires indexer.
+              </div>
+            )}
+
+            {tab === 'smart_followers' && (
+              <div className="p-2 min-h-0 flex-1 overflow-auto">
+                {twitterHandle && (
+                  <p className="text-[9px] text-lux-dim mb-2">
+                    Team X <span className="text-lux-muted font-mono">@{twitterHandle}</span> from Dex profile
+                  </p>
+                )}
+                <SmartFollowersPanel handle={twitterHandle} compact />
               </div>
             )}
 

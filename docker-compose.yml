@@ -27,6 +27,22 @@ services:
       timeout: 5s
       retries: 5
 
+  # Precomputed smart-account → following graph (see services/smart-followers).
+  # Set SYNC_MODE=sync + mount PLAYWRIGHT_STORAGE_STATE for real X refresh (fragile UI).
+  smart-followers:
+    build:
+      context: ./services/smart-followers
+    ports:
+      - "3020:3020"
+    environment:
+      DATABASE_URL: postgresql://lux:luxpass@postgres:5432/lux_engine
+      SMART_INTEL_PORT: "3020"
+      SYNC_MODE: noop
+      SYNC_CRON: "0 6 * * *"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   pgdata:
   redisdata:

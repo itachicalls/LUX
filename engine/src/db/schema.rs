@@ -117,4 +117,13 @@ CREATE INDEX IF NOT EXISTS idx_positions_status ON positions(status);
 CREATE INDEX IF NOT EXISTS idx_funding_mint ON funding_history(token_mint);
 CREATE INDEX IF NOT EXISTS idx_buyback_mint ON buyback_history(token_mint);
 CREATE INDEX IF NOT EXISTS idx_buyback_timestamp ON buyback_history(timestamp);
+
+-- Cached X follower edges for Lux Social intel (batch-ingested; Next provider reads here when DATABASE_URL is set)
+CREATE TABLE IF NOT EXISTS lux_social_follower_edges (
+    target_handle TEXT NOT NULL,
+    follower_handle TEXT NOT NULL,
+    snapshot_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (target_handle, follower_handle)
+);
+CREATE INDEX IF NOT EXISTS lux_social_follower_edges_target_idx ON lux_social_follower_edges (target_handle);
 ";

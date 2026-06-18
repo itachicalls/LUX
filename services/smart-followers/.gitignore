@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Playwright: persistent X login profile (cookies, local data)
+.pw-x-profile/
+x-storage-state.json

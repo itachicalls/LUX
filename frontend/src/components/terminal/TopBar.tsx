@@ -58,6 +58,15 @@ export default function TopBar() {
     setView('discover');
   }, [setSelectedMint, setView]);
 
+  const goDiscover = useCallback(() => {
+    setSelectedMint(null);
+    setView('discover');
+  }, [setSelectedMint, setView]);
+
+  const goIntel = useCallback(() => {
+    setView('intel');
+  }, [setView]);
+
   return (
     <div className="relative flex items-center justify-between h-12 px-4 bg-[#0d0d0d] border-b border-[#1a1a1a] shrink-0">
       {/* Left */}
@@ -86,6 +95,29 @@ export default function TopBar() {
               TERMINAL
             </span>
           )}
+        </div>
+
+        <div className="flex items-center rounded-md border border-lux-border/50 overflow-hidden shrink-0 max-w-[min(100%,200px)]">
+          <button
+            type="button"
+            onClick={goDiscover}
+            className={clsx(
+              'px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider transition-colors',
+              view === 'discover' ? 'bg-lux-panel text-lux-blue' : 'text-lux-dim hover:text-lux-text bg-black/40'
+            )}
+          >
+            Discover
+          </button>
+          <button
+            type="button"
+            onClick={goIntel}
+            className={clsx(
+              'px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider border-l border-lux-border/40 transition-colors',
+              view === 'intel' ? 'bg-violet-950/50 text-violet-300' : 'text-lux-dim hover:text-lux-text bg-black/40'
+            )}
+          >
+            Social intel
+          </button>
         </div>
 
         {/* Show selected token info in trade view */}

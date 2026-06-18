@@ -5,6 +5,11 @@
     "dev": "npm run dev --prefix frontend",
     "build": "npm run build --prefix frontend",
     "start": "npm run start --prefix frontend",
-    "lint": "npm run lint --prefix frontend"
+    "lint": "npm run lint --prefix frontend",
+    "session:save": "npm run session:save --prefix services/smart-followers",
+    "x:login": "npm run x:login --prefix services/smart-followers",
+    "sync:backfill": "npm run sync:backfill --prefix services/smart-followers",
+    "import:paste": "npm run import:paste --prefix services/smart-followers",
+    "smf:dev": "npm run dev --prefix services/smart-followers"
   }
 }

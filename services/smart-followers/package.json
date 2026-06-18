@@ -1,0 +1,36 @@
+{
+  "name": "@lux/smart-followers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Precomputed smart-account → following graph. Background sync + read-only GET API.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "migrate": "tsx src/migrate.ts",
+    "seed": "tsx src/seed.ts",
+    "sync": "tsx src/sync/runCycle.ts",
+    "sync:backfill": "cross-env ONE_TIME_BACKFILL=1 SYNC_MODE=sync tsx src/sync/runCycle.ts",
+    "purge:demo": "tsx src/purgeDemoData.ts",
+    "session:save": "tsx src/saveXSession.ts",
+    "x:login": "tsx src/saveXSession.ts",
+    "import:paste": "tsx src/importFollowingPaste.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "node-cron": "^3.0.3",
+    "pg": "^8.13.1",
+    "playwright": "^1.49.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.14.0",
+    "@types/node-cron": "^3.0.11",
+    "@types/pg": "^8.11.10",
+    "cross-env": "^7.0.3",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0"
+  }
+}

@@ -47,7 +47,8 @@ export interface UserBalance {
 }
 
 interface TradingState {
-  view: 'discover' | 'trade';
+  /** `intel` = Social intel (smart followers) tab */
+  view: 'discover' | 'trade' | 'intel';
   selectedMint: string | null;
   selectedSymbol: string;
   selectedTab: 'spot' | 'perp';
@@ -57,7 +58,7 @@ interface TradingState {
   balance: UserBalance | null;
   showLauncher: boolean;
 
-  setView: (view: 'discover' | 'trade') => void;
+  setView: (view: 'discover' | 'trade' | 'intel') => void;
   setSelectedMint: (mint: string | null, symbol?: string) => void;
   setSelectedTab: (tab: 'spot' | 'perp') => void;
   setPositions: (positions: Position[]) => void;
