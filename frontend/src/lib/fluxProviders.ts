@@ -41,7 +41,7 @@ export async function enrichTokensWithHelius(
   apiKey: string
 ): Promise<TokenInfo[]> {
   if (!tokens.length) return tokens;
-  const mints = [...new Set(tokens.map((t) => t.mint))];
+  const mints = Array.from(new Set(tokens.map((t) => t.mint)));
   const byMint = new Map<string, HeliusPatch>();
 
   for (let i = 0; i < mints.length; i += HELIUS_CHUNK) {
@@ -140,7 +140,7 @@ export async function enrichTokensWithMobula(
   apiKey: string
 ): Promise<TokenInfo[]> {
   if (!tokens.length) return tokens;
-  const mints = [...new Set(tokens.map((t) => t.mint))];
+  const mints = Array.from(new Set(tokens.map((t) => t.mint)));
   const chunks: string[][] = [];
   for (let i = 0; i < mints.length; i += MOBULA_ADDR_CHUNK) {
     chunks.push(mints.slice(i, i + MOBULA_ADDR_CHUNK));
