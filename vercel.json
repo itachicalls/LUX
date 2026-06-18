@@ -1,0 +1,16 @@
+{
+  "experimentalServices": {
+    "frontend": {
+      "root": "frontend",
+      "entrypoint": ".",
+      "routePrefix": "/",
+      "framework": "nextjs"
+    },
+    "smart-followers": {
+      "root": "services/smart-followers",
+      "entrypoint": "src/index.ts",
+      "routePrefix": "/_/smart-followers",
+      "framework": "express"
+    }
+  }
+}

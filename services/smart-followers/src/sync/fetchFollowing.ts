@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium, type BrowserContext } from 'playwright';
+import type { BrowserContext } from 'playwright';
 import { FOLLOWING_CAP, PLAYWRIGHT_STORAGE_STATE, SYNC_MODE } from '../config.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -55,6 +55,12 @@ async function loadPlaywrightFollowing(usernameLower: string, cap: number): Prom
       'PLAYWRIGHT_STORAGE_STATE must point to an existing auth JSON (run: npm run session:save from services/smart-followers)'
     );
   }
+
+  if (process.env.VERCEL) {
+    throw new Error('Playwright sync is disabled on Vercel. Use SYNC_MODE=noop and import:paste locally.');
+  }
+
+  const { chromium } = await import('playwright');
 
   const browser = await chromium.launch({
     headless: process.env.HEADFUL === '1' ? false : true,

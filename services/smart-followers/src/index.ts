@@ -18,7 +18,6 @@ app.get('/health', (_req, res) => {
   res.json({ ok: true, service: 'smart-followers' });
 });
 
-/** Product read API: precomputed smart accounts that follow this target. */
 app.get('/smart-followers', async (req, res) => {
   const raw = (req.query.username as string | undefined) || '';
   const username = raw.trim().toLowerCase().replace(/^@/, '');
@@ -36,10 +35,6 @@ app.get('/smart-followers', async (req, res) => {
   }
 });
 
-/**
- * Lux-compatible POST provider: returns `smartHandles` (curated accounts that follow `handle`).
- * Same auth contract as `LUX_SMART_FOLLOWER_PROVIDER_KEY` when set.
- */
 app.post('/lux-smart-follower-provider', async (req, res) => {
   if (PROVIDER_AUTH_BEARER) {
     const h = req.headers.authorization;
@@ -69,19 +64,26 @@ app.post('/lux-smart-follower-provider', async (req, res) => {
   }
 });
 
-app.listen(API_PORT, () => {
-  console.log(`[smart-followers] listening on :${API_PORT}`);
-  console.log(`[smart-followers] GET /smart-followers?username=…`);
-  console.log(`[smart-followers] POST /lux-smart-follower-provider`);
-});
+/** Vercel Express (experimentalServices) requires a default export; local/docker uses listen(). */
+export default app;
 
-if (SYNC_MODE === 'noop') {
-  console.log(`[sync] SYNC_MODE=noop — no background Playwright job (use import:paste or set SYNC_MODE=sync)`);
-} else if (!cron.validate(SYNC_CRON)) {
-  console.warn(`[sync] invalid SYNC_CRON="${SYNC_CRON}", cron disabled`);
-} else {
-  cron.schedule(SYNC_CRON, () => {
-    runSyncCycleSafe().catch((e) => console.error('[sync] cron', e));
+const onVercel = Boolean(process.env.VERCEL);
+
+if (!onVercel) {
+  app.listen(API_PORT, () => {
+    console.log(`[smart-followers] listening on :${API_PORT}`);
+    console.log(`[smart-followers] GET /smart-followers?username=…`);
+    console.log(`[smart-followers] POST /lux-smart-follower-provider`);
   });
-  console.log(`[sync] cron scheduled: ${SYNC_CRON} (SYNC_MODE=${SYNC_MODE})`);
+
+  if (SYNC_MODE === 'noop') {
+    console.log(`[sync] SYNC_MODE=noop — no background Playwright job (use import:paste or set SYNC_MODE=sync)`);
+  } else if (!cron.validate(SYNC_CRON)) {
+    console.warn(`[sync] invalid SYNC_CRON="${SYNC_CRON}", cron disabled`);
+  } else {
+    cron.schedule(SYNC_CRON, () => {
+      runSyncCycleSafe().catch((e) => console.error('[sync] cron', e));
+    });
+    console.log(`[sync] cron scheduled: ${SYNC_CRON} (SYNC_MODE=${SYNC_MODE})`);
+  }
 }

@@ -18,7 +18,7 @@ dotenv.config({ path: path.join(__dirname, '..', '.env'), override: true });
 export const DATABASE_URL =
   process.env.DATABASE_URL?.trim() || 'postgresql://lux:luxpass@localhost:5432/lux_engine';
 
-export const API_PORT = Number(process.env.SMART_INTEL_PORT || '3020');
+export const API_PORT = Number(process.env.PORT || process.env.SMART_INTEL_PORT || '3020');
 
 /** If set, POST `/lux-smart-follower-provider` requires `Authorization: Bearer <token>` (same as Lux `LUX_SMART_FOLLOWER_PROVIDER_KEY`). */
 export const PROVIDER_AUTH_BEARER =
@@ -44,8 +44,10 @@ export const FOLLOWING_CAP = Math.min(2000, Math.max(100, Number(process.env.FOL
 const _pws = process.env.PLAYWRIGHT_STORAGE_STATE?.trim() || '';
 export const PLAYWRIGHT_STORAGE_STATE = _pws.replace(/^["']|["']$/g, '');
 
-/** sync | fixture | noop — noop skips browser (default safe); fixture loads JSON; sync uses Playwright */
-export const SYNC_MODE = (process.env.SYNC_MODE || 'noop').toLowerCase() as 'sync' | 'fixture' | 'noop';
+/** sync | fixture | noop — noop on Vercel (no Playwright). Default noop locally too. */
+export const SYNC_MODE = (
+  process.env.VERCEL ? 'noop' : process.env.SYNC_MODE || 'noop'
+).toLowerCase() as 'sync' | 'fixture' | 'noop';
 
 /** Milliseconds between smart accounts in sync job */
 export const SYNC_DELAY_MS_MIN = Number(process.env.SYNC_DELAY_MS_MIN || '45000');
